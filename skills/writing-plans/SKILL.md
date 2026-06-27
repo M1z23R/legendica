@@ -10,7 +10,7 @@ The default is no tests — verification steps check against the acceptance crit
 Honor the spec's `## Testing` line:
 
 - `Testing: none` → write no test steps at all.
-- `Testing: <named units>` → add test steps ONLY for those named pure units (deterministic input → expected-output cases). Never add tests that require running the application, nor integration or end-to-end tests — even if they seem useful.
+- `Testing: <named units>` → add test steps ONLY for those named pure units (deterministic input → expected-output cases). For everything else — wiring, dependency injection, integration glue, does-it-render — do not write a test; verify by running the application. If a quick run would catch the problem, that run is the verification, not a test.
 
 ## Step 1 — Map the file structure
 

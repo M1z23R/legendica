@@ -39,7 +39,7 @@ Ask once: "Do you want any tests for this? Default is no — correctness is anch
 
 Tests in Legendica are optional, opt-in, and never test-first (this is not TDD). When the user does want tests, they are allowed **only for "math-like" pure units** — functions with deterministic, enumerable input → expected-output cases.
 
-Forbidden, even when the user opts into testing: tests that require running the application, integration tests, end-to-end tests, or anything that exercises behavior by booting the app. Do not propose them.
+Running the application is itself a first-class verification method. For anything a quick run would already reveal — dependency injection not wired, a route not registered, a component not rendering, integration glue — do NOT write a test. The run is the verification; an automated test there is wasted effort. Tests are only worth writing for pure logic, where running the app would not exhaustively cover the input cases.
 
 Record the outcome in the spec as a `## Testing` line:
 
