@@ -1,0 +1,13 @@
+{
+  "name": "legendica",
+  "owner": { "name": "Dimitrije Randjelovic", "email": "dimitrijerandjelovic@gmail.com" },
+  "description": "Legendica - a lean, no-TDD, mixed-model Claude Code skill framework.",
+  "plugins": [
+    {
+      "name": "legendica",
+      "source": "./",
+      "description": "Briefing with acceptance criteria, spec-driven planning, and Sonnet/Haiku/Opus subagent orchestration. No TDD.",
+      "keywords": ["skills", "workflows", "subagents", "acceptance-criteria", "no-tdd"]
+    }
+  ]
+}
