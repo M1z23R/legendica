@@ -1,12 +1,12 @@
-# Magician
+# Legendica
 
-Magician is a lean, no-TDD Claude Code plugin that replaces test suites with explicit acceptance criteria as the correctness anchor. An Opus orchestrator reads a spec, decomposes it into tasks, and dispatches Sonnet, Haiku, or Opus subagents based on cognitive load — cheap fan-out searches go to Haiku, implementation to Sonnet, review and diagnosis to Opus — keeping cost proportional to difficulty without sacrificing quality.
+Legendica is a lean, no-TDD Claude Code plugin that replaces test suites with explicit acceptance criteria as the correctness anchor. An Opus orchestrator reads a spec, decomposes it into tasks, and dispatches Sonnet, Haiku, or Opus subagents based on cognitive load — cheap fan-out searches go to Haiku, implementation to Sonnet, review and diagnosis to Opus — keeping cost proportional to difficulty without sacrificing quality.
 
 ## Skills
 
 | Skill | Purpose |
 |---|---|
-| `using-magician` | Entry point and dispatcher — orient and route to the right skill |
+| `using-legendica` | Entry point and dispatcher — orient and route to the right skill |
 | `briefing` | Brainstorm the feature and elicit acceptance criteria |
 | `writing-plans` | Translate a brief into a concrete, task-ordered spec |
 | `dispatching-subagents` | Orchestration rules for choosing and launching subagents |
@@ -16,7 +16,7 @@ Magician is a lean, no-TDD Claude Code plugin that replaces test suites with exp
 | `using-git-worktrees` | Spin up an isolated worktree before starting feature work |
 | `finishing-a-branch` | Wrap up a branch — merge, PR, or cleanup decision |
 | `systematic-debugging` | Diagnose a failure root cause before touching any code |
-| `writing-skills` | Meta skill for authoring or editing Magician skills |
+| `writing-skills` | Meta skill for authoring or editing Legendica skills |
 
 ## Model policy
 

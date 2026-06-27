@@ -1,0 +1,46 @@
+---
+name: briefing
+description: "Use when the user wants to build, design, or change something - turns an idea into an approved design with explicit acceptance criteria before any implementation."
+---
+
+## HARD GATE
+
+No implementation. No code. No scaffolding. Not a single file touched until the design AND acceptance criteria are explicitly approved by the user.
+
+## Step 1 — Explore project context
+
+Read the existing codebase, docs, and any referenced specs before asking questions. Come prepared, not blank.
+
+## Step 2 — Ask clarifying questions
+
+Ask one question at a time. Prefer multiple-choice options. Stop when you have enough to propose approaches.
+
+## Step 3 — Propose approaches
+
+Present 2–3 distinct approaches. For each: name it, state the trade-offs in one sentence, say whether it is recommended and why. Ask the user to pick one before moving forward.
+
+## Step 4 — Design walkthrough
+
+Present the approved approach in logical sections (e.g., data model, API surface, UI flow). Get explicit approval on each section before moving to the next. "Looks good" counts; silence does not.
+
+## Step 5 — Acceptance criteria (REQUIRED)
+
+Elicit explicit, testable acceptance criteria. Do not complete the briefing until they exist in this form:
+
+- Each criterion is a checkbox item
+- Each criterion is observable (passes/fails without ambiguity)
+- Together they cover every approved section of the design
+
+Refuse to proceed if the user tries to skip this step. Restate why: acceptance criteria are what the executor checks against — without them, "done" is undefined.
+
+## Step 6 — Write the spec
+
+Save to `docs/<spec-dir>/<YYYY-MM-DD>-<topic>-design.md`. The spec must include:
+
+- A summary of the chosen approach
+- The full approved design
+- A `## Acceptance Criteria` section with the checkbox list verbatim
+
+## Terminal state
+
+Invoke `writing-plans` and ONLY `writing-plans`. The briefing is done; the next step is the plan.
