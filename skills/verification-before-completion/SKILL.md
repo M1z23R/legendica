@@ -26,3 +26,5 @@ Work is **NOT done** while any criterion shows FAIL.
 | Spec has no Acceptance Criteria section | Stop — ask for criteria before verifying |
 | Verifier cannot run the build/binary | Fix the environment before re-dispatching |
 | Criteria are ambiguous ("works correctly") | Ask orchestrator to sharpen before running |
+
+When every criterion shows PASS, invoke the `finishing-a-branch` skill to complete the work.

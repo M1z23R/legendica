@@ -11,13 +11,24 @@ Skill invocation is not optional. Proceeding without invoking when a skill appli
 
 ## Skill ordering
 
-Process skills run before implementation skills:
+The sequential workflow:
 
 1. `briefing` — design + acceptance criteria
 2. `writing-plans` — task-by-task plan
-3. `dispatching-subagents` — parallel dispatch rules
-4. `executing-plans` — implementation
-5. `systematic-debugging` — when something breaks
+3. `executing-plans` — implementation
+4. `code-review` — correctness and cleanup pass
+5. `verification-before-completion` — verify all acceptance criteria pass
+6. `finishing-a-branch` — merge, PR, or cleanup
+
+Invoked on demand (not sequential stages):
+- `using-git-worktrees` — when isolation is needed before starting work
+- `systematic-debugging` — when something breaks during execution
+
+Reference docs (consulted, not stages):
+- `dispatching-subagents` — parallel dispatch rules; consult during `executing-plans`, not as its own step
+
+Meta-skill:
+- `writing-skills` — for authoring or editing skills themselves
 
 Never skip to implementation skills without completing the process skills upstream.
 
