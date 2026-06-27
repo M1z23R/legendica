@@ -33,13 +33,27 @@ Elicit explicit, testable acceptance criteria. Do not complete the briefing unti
 
 Refuse to proceed if the user tries to skip this step. Restate why: acceptance criteria are what the executor checks against — without them, "done" is undefined.
 
-## Step 6 — Write the spec
+## Step 6 — Testing decision (default: NO)
+
+Ask once: "Do you want any tests for this? Default is no — correctness is anchored by the acceptance criteria." Phrase it so that no answer, or any hesitation, means no tests.
+
+Tests in Legendica are optional, opt-in, and never test-first (this is not TDD). When the user does want tests, they are allowed **only for "math-like" pure units** — functions with deterministic, enumerable input → expected-output cases.
+
+Forbidden, even when the user opts into testing: tests that require running the application, integration tests, end-to-end tests, or anything that exercises behavior by booting the app. Do not propose them.
+
+Record the outcome in the spec as a `## Testing` line:
+
+- `Testing: none` (the default), or
+- `Testing: <named pure functions/units>` — list exactly which units get input→output tests, and nothing else.
+
+## Step 7 — Write the spec
 
 Save to `docs/<spec-dir>/<YYYY-MM-DD>-<topic>-design.md`. The spec must include:
 
 - A summary of the chosen approach
 - The full approved design
 - A `## Acceptance Criteria` section with the checkbox list verbatim
+- A `## Testing` line recording the Step 6 decision
 
 ## Terminal state
 

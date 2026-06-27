@@ -3,9 +3,14 @@ name: writing-plans
 description: "Use when a briefing is approved and you need to turn the design and acceptance criteria into a detailed, task-by-task implementation plan."
 ---
 
-## This framework is no-TDD
+## Testing policy (no-TDD, tests opt-in)
 
-Verification steps check against acceptance criteria from the approved spec. They are never test-first. Do not write test steps. Do not reference TDD.
+The default is no tests — verification steps check against the acceptance criteria from the approved spec. Tests are never test-first; this is not TDD.
+
+Honor the spec's `## Testing` line:
+
+- `Testing: none` → write no test steps at all.
+- `Testing: <named units>` → add test steps ONLY for those named pure units (deterministic input → expected-output cases). Never add tests that require running the application, nor integration or end-to-end tests — even if they seem useful.
 
 ## Step 1 — Map the file structure
 
@@ -27,7 +32,7 @@ Every task must contain:
 - **Files** — exact paths to be created or modified
 - **Interfaces block** — what this task consumes (exact names from prior tasks) and produces (exact names for later tasks)
 - **Action steps** — numbered, imperative, concrete
-- **Verification** — one or more acceptance criteria from the spec that this task satisfies, checked by inspection or manual run (never by writing tests)
+- **Verification** — one or more acceptance criteria from the spec that this task satisfies, checked by inspection or manual run. Add a test step only when the spec's `## Testing` line names this task's unit and it is a pure input→output function
 - **Commit** — a short commit message for the task's deliverable
 
 ## No Placeholders rule

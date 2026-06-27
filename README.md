@@ -34,3 +34,5 @@ Principle: match model to cognitive load, not to importance.
 ## Acceptance-criteria spine
 
 Acceptance criteria are elicited during `briefing`, locked into the spec by `writing-plans` as a non-negotiable section, and checked line-by-line by `verification-before-completion` before any branch is considered done. This criterion spine is the no-TDD correctness anchor — it makes the definition of done explicit and machine-checkable without maintaining a test suite.
+
+Tests are **optional and opt-in** (never TDD). `briefing` asks once whether you want tests, defaulting to **no**. When you do, Legendica scopes them to "math-like" pure units — functions with enumerable input→expected-output cases — and refuses tests that require running the application, integration tests, or end-to-end tests.

@@ -19,7 +19,7 @@ Work is **NOT done** while any criterion shows FAIL.
 - Route failures to `executing-plans` (if the fix is implementation work) or `systematic-debugging` (if the failure is unexpected).
 - Re-run verification after each fix cycle until the full table is green.
 
-**This skill is the no-TDD correctness anchor.** Acceptance criteria replace unit tests — each criterion is a verifiable, observable outcome.
+**This skill is the no-TDD correctness anchor.** Acceptance criteria replace unit tests — each criterion is a verifiable, observable outcome. If the spec's `## Testing` line names any pure units, the verifier also runs those tests and adds them as extra rows in the table; they supplement the criteria, never replace them.
 
 | Red flag | Action |
 |---|---|
