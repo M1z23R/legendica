@@ -1,0 +1,7 @@
+{
+  "name": "magician",
+  "description": "A lean, no-TDD, mixed-model skill framework: briefing with acceptance criteria, spec-driven planning, and Sonnet/Haiku/Opus subagent orchestration.",
+  "version": "0.1.0",
+  "author": { "name": "Dimitrije Randjelovic", "email": "dimitrijerandjelovic@gmail.com" },
+  "keywords": ["skills", "workflows", "subagents", "acceptance-criteria", "no-tdd"]
+}
