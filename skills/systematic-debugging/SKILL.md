@@ -20,8 +20,14 @@ description: "Use when code breaks or a verification fails for a non-obvious rea
 
 For hard cases (non-reproducible, deep concurrency, unfamiliar subsystem), dispatch the `debugger` agent using **Opus**. Pass it: the full error, the reproduction steps, and the hypotheses already ruled out. The debugger diagnoses and returns a root-cause explanation plus a targeted fix — it does not rewrite unrelated code.
 
+### Stop-and-ask, don't spelunk
+
+If the bug traces to the newest version of a dependency behaving unexpectedly, do **not** reverse-engineer it by reading library source. Stop and ask the user (unless they asked for least human interaction). And apply the thrash guard: after ~2–3 failed fixes for the same symptom, stop and ask rather than grinding. See `using-legendica` → Interaction conventions.
+
 | Red flag | Action |
 |---|---|
 | Fix applied without confirmed root cause | Revert — repeat steps 2–4 |
 | Same symptom returns after fix | Root cause was wrong — start fresh hypothesis list |
 | No reproduction after 3 attempts | Mark as environment-dependent; document and escalate |
+| Reading a latest-version library's source to guess its API | Stop — ask the user instead (unless told least-interaction) |
+| "One more fix attempt" after 2–3 failures | Thrash guard — stop and ask the user |

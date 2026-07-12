@@ -33,9 +33,17 @@ When tasks are independent (no output of task A feeds into task B), dispatch all
 
 Never act on raw Haiku output without synthesis. Never use Opus for the initial fan-out.
 
+## Effort mode scales fan-out
+
+The session's effort mode (see `using-legendica` → Effort mode) sets how aggressively to parallelize. **Quick** — minimal fan-out, prefer inline over dispatch, single review pass. **Normal** — default explorer/reviewer counts. **Quality** — wider explorer fan-out and deeper/adversarial review. Match dispatch breadth to the mode, not to how important the work feels.
+
 ## Escalation rule
 
 On repeated failure from a subagent, bump the model tier before retrying. Do not retry the same model unchanged. Sonnet failing twice → escalate to Opus for that task.
+
+## Thrash guard
+
+After ~2–3 failed attempts at the same problem — a subagent that keeps missing, an API that won't behave, a fix that won't hold — **stop and ask the user** rather than grinding through more attempts. This is a hard stop, not a suggestion. The only exception is when the user has explicitly asked for least human interaction; then keep going but say so. Escalating the model tier counts as one of those attempts, not an infinite reset.
 
 ## Dispatch prompt rules
 

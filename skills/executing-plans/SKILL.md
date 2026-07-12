@@ -28,6 +28,14 @@ Route the task's output through the `code-review` skill before marking the task 
 
 Maintain a running checklist against the plan's task list. Mark each task complete only after its code-review passes.
 
+## Stop-and-ask triggers during implementation
+
+These come from `using-legendica` and apply to every developer dispatch:
+
+- **Latest-version library trouble** — if a task fights the newest version of any dependency and the API won't behave, do not send the subagent (or yourself) spelunking through library source. Stop and ask the user. Exception: the user asked for least human interaction.
+- **Thrash guard** — after ~2–3 failed attempts at one task, stop and ask instead of grinding. See `dispatching-subagents` → Thrash guard.
+- **Infra is opt-in** — if a task looks like it wants Docker, CI, or deploy config that the approved plan didn't call for, do not add it. Surface it and ask.
+
 ## No test steps
 
 There are no test steps anywhere in this process. Verification means checking deliverables against acceptance criteria — by inspection, by running the app, or by reviewing the output. Not by writing tests.

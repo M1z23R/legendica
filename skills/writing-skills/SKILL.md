@@ -32,6 +32,9 @@ description: "Use when <specific trigger condition> - <one-line summary of what 
 - Where the skill dispatches a subagent, name the agent role AND its model explicitly. Example: "dispatch the `reviewer` agent using **Opus**."
 - Include a red-flags table (two columns: Red flag | Action) wherever a skill has known failure modes or common misuse patterns.
 - Do not add test-first steps. Legendica is a no-TDD framework. Correctness is verified via acceptance criteria and `verification-before-completion`, not unit tests.
+- Any step that presents choices must follow the question-format law: **recommended option first**, and a **"Decide for me"** option always present. Never author a skill that forces a bare a/b/c pick.
+- Do not have a skill volunteer Docker, CI, or other infrastructure. Infra is opt-in — see `using-legendica` → Interaction conventions.
+- If a skill opens a meaningful flow, it names the effort-mode step (quick/normal/quality) up front rather than assuming a level.
 
 ### Inline vs. subagent
 
@@ -50,4 +53,6 @@ Match the model to the cognitive load: Opus for reviewer/debugger roles, Sonnet 
 - [ ] Every dispatched subagent has a named role and an explicit model.
 - [ ] No test-first or TDD steps present.
 - [ ] Red-flags table included if the skill has known failure modes.
+- [ ] Every choice-presenting step has recommended-first ordering and a "Decide for me" option.
+- [ ] No skill-initiated Docker/CI/infra suggestions.
 - [ ] Body is imperative and concise — no filler sentences.
